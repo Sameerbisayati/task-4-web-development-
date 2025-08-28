@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive To-Do List</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f4f7fb;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+      color: #4a90e2;
+    }
+
+    .todo-input {
+      display: flex;
+      margin-bottom: 15px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 8px 0 0 8px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #4a90e2;
+      color: white;
+      font-size: 1rem;
+      border-radius: 0 8px 8px 0;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #357ab7;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      background: #f9f9f9;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s;
+    }
+
+    li.completed {
+      text-decoration: line-through;
+      color: #888;
+      background: #e6e6e6;
+    }
+
+    .delete-btn {
+      background: #ff4d4d;
+      border: none;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .delete-btn:hover {
+      background: #cc0000;
+    }
+
+    .dark-mode {
+      background: #1e1e2f;
+      color: #f1f1f1;
+    }
+
+    .dark-mode .container {
+      background: #2b2b3d;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+
+    .dark-toggle {
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #4a90e2;
+    }
+
+    .edit-input {
+      flex: 1;
+      padding: 6px;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+    }
+
+    @media(max-width:600px) {
+      .container {
+        padding: 15px;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      input {
+        font-size: 0.9rem;
+      }
+      button {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>My To-Do List</h1>
+    <div class="todo-input">
+      <input type="text" id="taskInput" placeholder="Enter a task...">
+      <button onclick="addTask()">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+    <div class="dark-toggle" onclick="toggleDarkMode()">🌙 Toggle Dark Mode</div>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+
+    function saveTasks() {
+      const tasks = [];
+      taskList.querySelectorAll("li").forEach(li => {
+        tasks.push({
+          text: li.querySelector(".task-text").textContent,
+          completed: li.classList.contains("completed")
+        });
+      });
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function loadTasks() {
+      const savedTasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      savedTasks.forEach(task => addTaskToList(task.text, task.completed));
+    }
+
+    function addTask() {
+      const taskText = taskInput.value.trim();
+      if (taskText === "") return;
+      addTaskToList(taskText, false);
+      taskInput.value = "";
+      saveTasks();
+    }
+
+    function addTaskToList(text, completed) {
+      const li = document.createElement("li");
+      if (completed) li.classList.add("completed");
+
+      const span = document.createElement("span");
+      span.textContent = text;
+      span.className = "task-text";
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Delete";
+      deleteBtn.className = "delete-btn";
+      deleteBtn.onclick = () => { li.remove(); saveTasks(); };
+
+      span.addEventListener("dblclick", () => editTask(li, span));
+
+      li.appendChild(span);
+      li.appendChild(deleteBtn);
+
+      li.addEventListener("click", e => {
+        if (e.target.tagName !== "BUTTON" && e.target.tagName !== "INPUT") {
+          li.classList.toggle("completed");
+          saveTasks();
+        }
+      });
+
+      taskList.appendChild(li);
+    }
+
+    function editTask(li, span) {
+      const currentText = span.textContent;
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = currentText;
+      input.className = "edit-input";
+
+      li.replaceChild(input, span);
+      input.focus();
+
+      input.addEventListener("blur", () => finishEdit(li, input));
+      input.addEventListener("keypress", e => {
+        if (e.key === "Enter") finishEdit(li, input);
+      });
+    }
+
+    function finishEdit(li, input) {
+      const span = document.createElement("span");
+      span.textContent = input.value.trim() || "Untitled Task";
+      span.className = "task-text";
+      span.addEventListener("dblclick", () => editTask(li, span));
+
+      li.replaceChild(span, input);
+      saveTasks();
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      localStorage.setItem("darkMode", document.body.classList.contains("dark-mode"));
+    }
+
+    if (localStorage.getItem("darkMode") === "true") {
+      document.body.classList.add("dark-mode");
+    }
+
+    loadTasks();
+  </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio - About</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f9f9f9;
+      color: #222;
+      transition: background 0.3s, color 0.3s;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #0077cc;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+      gap: 20px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+    }
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+    .toggle-btn {
+      background: white;
+      color: #0077cc;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .hero h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+    .highlight {
+      color: #0077cc;
+    }
+    .about {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+      line-height: 1.8;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #0077cc;
+      color: white;
+      margin-top: 40px;
+    }
+    .dark-mode {
+      background: #1a1a1a;
+      color: #eee;
+    }
+    .dark-mode nav {
+      background: #222;
+    }
+    .dark-mode .toggle-btn {
+      background: #0077cc;
+      color: white;
+    }
+    .dark-mode .highlight {
+      color: #66c2ff;
+    }
+    @media(max-width:768px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>My Portfolio</h1>
+    <ul>
+      <li><a href="index.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Dark</button>
+  </nav>
+
+  <section class="hero">
+    <h2>Hello, I’m <span class="highlight">Sameer Bisayati</span></h2>
+    <p>A passionate <b>Full Stack Developer</b> who loves creating web applications that solve real-world problems.</p>
+  </section>
+
+  <section class="about">
+    <h2>About Me</h2>
+    <p>I am a technology enthusiast who enjoys learning new programming languages and frameworks. My hobbies include coding, reading tech blogs, exploring AI tools, and playing chess.</p>
+    <p>I have a strong foundation in web technologies like HTML, CSS, JavaScript, and React, and I am continuously improving by building real-world projects such as portfolio websites, CRUD applications, and academic coursework. I am a fast learner and genuinely passionate about web development. I enjoy solving problems with code and turning ideas into functional, user-friendly websites.</p>
+    <p>As a BCA 2nd-year student, I bring both academic knowledge and practical experience through personal and college projects. I am also familiar with tools like GitHub and Tailwind CSS, and I can collaborate effectively in teams.</p>
+    <p>I am looking for hands-on industry experience where I can learn from professionals, contribute actively, and grow as a full-stack developer. I am dedicated, curious, and ready to take initiative. I believe I will be a valuable intern and a great fit for your development team.</p>
+    <p>My main goals are to become a skilled full-stack developer, contribute to open-source projects, and work on impactful products that help people.</p>
+    <p>In the future, I see myself leading development teams, mentoring juniors, and continuously exploring advancements in software engineering and AI.</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Sameer Bisayati. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      let btn = document.querySelector('.toggle-btn');
+      if(document.body.classList.contains('dark-mode')) {
+        btn.textContent = "☀ Light";
+      } else {
+        btn.textContent = "🌙 Dark";
+      }
+    }
+  </script>
+</body>
+</html>
